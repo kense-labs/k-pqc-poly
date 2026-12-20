@@ -24,5 +24,8 @@ fn main() {
     // 03. Deterministic replay
     let r10_b = pqc_poly::compress_poly(10, c);
     assert(r10_b.ok && r10_b.max_error == r10.max_error && r10_b.decompressed[3] == r10.decompressed[3]);
+    assert(pqc_poly::poly_diagnostic(2) == "polynomial coefficient outside canonical range [0, 3329)");
+    assert(pqc_poly::poly_diagnostic(3) == "quantization roundtrip error exceeded theoretical bound");
+    assert(pqc_poly::poly_diagnostic(99) == "unknown poly error");
     print("E2E OK");
 }

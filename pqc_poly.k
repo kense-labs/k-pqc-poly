@@ -47,9 +47,7 @@ fn compress_poly(d: i64, coeffs: i64[8]) -> PolyCompressResult {
         if err > max_err { max_err = err; }
     }
     let bound = pqc_poly_core::error_bound(d);
-    if max_err > bound {
-        return PolyCompressResult { ok: false, rc: 3, packed_bytes: d, max_error: max_err, error_bound: bound, bitpack_lossless: lossless, decompressed: decomp };
-    }
+    if max_err > bound { return PolyCompressResult { ok: false, rc: 3, packed_bytes: d, max_error: max_err, error_bound: bound, bitpack_lossless: lossless, decompressed: decomp }; }
     return PolyCompressResult {
         ok:               lossless,
         rc:               if lossless { 0 } else { 3 },
