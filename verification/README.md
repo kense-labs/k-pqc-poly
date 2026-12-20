@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `31ceb506a0ed22ff9193a674505f0bd9b9c45474`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `e30effb4b37aec33d64b77d550f8ba46a8c19f72`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为FIPS 203 多项式压缩与位打包：精确 Compress_d / Decompress_d (d=1,4,5,10,11)、LSB 优先 ByteEncode_d / ByteDecode_d 无损打包及环距离量化误差界验证。
 - [独立判据及枚举](model.k) 生成 56 个观察值，期望为真的有 20 个，为假的有 36 个。
 - 输入边界为压缩位宽 d (0/1/4/5/10/11/12) x 样本多项式 (0..3) x 越界系数标志 (0..1) 共 56 组状态。

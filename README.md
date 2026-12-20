@@ -1,6 +1,6 @@
 # k-pqc-poly
 
-K2017 · 多项式压缩与打包 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K2017 · 多项式压缩与打包 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 FIPS 203 多项式压缩与位打包：精确 Compress_d / Decompress_d (d=1,4,5,10,11)、LSB 优先 ByteEncode_d / ByteDecode_d 无损打包及环距离量化误差界验证。
 
@@ -11,7 +11,7 @@ FIPS 203 多项式压缩与位打包：精确 Compress_d / Decompress_d (d=1,4,5
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import pqc_poly;`：
 
 ```sh
-k add kense-labs/k-pqc-poly --version "^0.1.0"
+k add kense-labs/k-pqc-poly --version "^0.1.1"
 k lock
 k audit
 ```
