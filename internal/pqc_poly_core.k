@@ -1,4 +1,4 @@
-namespace core;
+namespace pqc_poly_core;
 
 import std;
 

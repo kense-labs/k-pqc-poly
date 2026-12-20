@@ -1,7 +1,7 @@
 namespace pqc_poly;
 
 import std;
-import .internal.core;
+import .internal.pqc_poly_core;
 
 struct PolyCompressResult {
     ok:               bool   = false,
@@ -23,30 +23,30 @@ fn poly_diagnostic(rc: i64) -> const u8[:] {
 
 // Compress -> ByteEncode_d -> ByteDecode_d -> Decompress roundtrip with exact error bound check
 fn compress_poly(d: i64, coeffs: i64[8]) -> PolyCompressResult {
-    if !core::valid_d(d) {
+    if !pqc_poly_core::valid_d(d) {
         return PolyCompressResult { ok: false, rc: 1, .. };
     }
     for i in 0..8 {
-        if coeffs[i] < 0 || coeffs[i] >= core::Q {
+        if coeffs[i] < 0 || coeffs[i] >= pqc_poly_core::Q {
             return PolyCompressResult { ok: false, rc: 2, .. };
         }
     }
     var comp: i64[8] = [0; 8];
     for i in 0..8 {
-        comp[i] = core::compress_d(coeffs[i], d);
+        comp[i] = pqc_poly_core::compress_d(coeffs[i], d);
     }
-    let packed = core::byte_encode8(comp, d);
-    let unpacked = core::byte_decode8(packed, d);
+    let packed = pqc_poly_core::byte_encode8(comp, d);
+    let unpacked = pqc_poly_core::byte_decode8(packed, d);
     var lossless = true;
     var decomp:  i64[8] = [0; 8];
     var max_err: i64    = 0;
     for i in 0..8 {
         if unpacked[i] != comp[i] { lossless = false; }
-        decomp[i] = core::decompress_d(unpacked[i], d);
-        let err = core::circ_dist(coeffs[i], decomp[i]);
+        decomp[i] = pqc_poly_core::decompress_d(unpacked[i], d);
+        let err = pqc_poly_core::circ_dist(coeffs[i], decomp[i]);
         if err > max_err { max_err = err; }
     }
-    let bound = core::error_bound(d);
+    let bound = pqc_poly_core::error_bound(d);
     if max_err > bound {
         return PolyCompressResult { ok: false, rc: 3, packed_bytes: d, max_error: max_err, error_bound: bound, bitpack_lossless: lossless, decompressed: decomp };
     }
