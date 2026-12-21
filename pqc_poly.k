@@ -22,7 +22,7 @@ fn poly_diagnostic(rc: i64) -> const u8[:] {
 }
 
 // Compress -> ByteEncode_d -> ByteDecode_d -> Decompress roundtrip with exact error bound check
-fn compress_poly(d: i64, coeffs: i64[8]) -> PolyCompressResult {
+inline fn compress_poly(d: i64, coeffs: i64[8]) -> PolyCompressResult {
     if !pqc_poly_core::valid_d(d) {
         return PolyCompressResult { ok: false, rc: 1, .. };
     }
